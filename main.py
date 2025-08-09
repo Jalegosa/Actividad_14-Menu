@@ -4,6 +4,17 @@ print(" -------- CARRERA UDEO 2025 --------")
 
 #def participante():
 
+def quick_sort(lista):
+    if len(lista) <=1:
+        return lista
+
+    pivote = lista[0]
+    menores = [x for x in lista[1:] if x[1]["nombre"] < pivote[1]["nombre"]]
+    iguales = [x for x in lista if x[1]["nombre"] == pivote[1]["nombre"]]
+    mayores = [x for x in lista[1:] if x[1]["nombre"] > pivote[1]["nombre"]]
+
+    return quick_sort(menores) + iguales + quick_sort(mayores)
+
 while True:
     print("\n  ----- MENÚ ----- ")
     print("1. Agregar participante.")
